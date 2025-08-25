@@ -31,6 +31,6 @@ async function transcribeJob() {
   return job;
 }
 
-for (let i = 0; i < 3; i++) {
+for (let i = 0; i < 5; i++) {
   transcribeJob().catch(console.error);
 }

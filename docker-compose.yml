@@ -1,5 +1,12 @@
 services:
 
+  redis:
+    image: redis:7-alpine
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+
   word-spotting:
       image: word-spotting-app:latest
       environment:
@@ -11,30 +18,16 @@ services:
           limits:
             memory: 4G
 
-  redis:
-    image: redis:7-alpine
-    ports:
-      - "6379:6379"
-    volumes:
-      - redis_data:/data
-
   consumidor:
       build: .
       environment:
         - REDIS_HOST=redis
         - REDIS_PORT=6379
+        - WORD_SPOTTING_HOST=word-spotting
       depends_on:
         - redis
+        - word-spotting
       command: ["node", "consumidor.js"]
-
-  productor:
-      build: .
-      environment:
-        - REDIS_HOST=redis
-        - REDIS_PORT=6379
-      depends_on:
-        - redis
-      command: ["node", "productor.js"]
 
 volumes:
   redis_data:

@@ -17,7 +17,8 @@ async function doTranscribe(data) {
     // console.log('Transcribing data:', data);
     // Simulate transcription process
     try {
-        const result = await axios.post('http://word-spotting:8000/transcribe', data);
+        const wordSpottingHost = process.env.WORD_SPOTTING_HOST || 'word-spotting';
+        const result = await axios.post(`http://${wordSpottingHost}:8000/transcribe`, data);
         console.log('Transcription result:', result.data);
     } catch (error) {
         console.error('Error during transcription:', error.response ? error.response.data : error.message);
